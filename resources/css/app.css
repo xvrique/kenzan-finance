@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cream & Dark Blue Design System */
+    --background: 35 30% 96%; /* Light Cream */
+    --foreground: 220 45% 15%; /* Deep Dark Blue */
+    
+    --card: 35 25% 94%;
+    --card-foreground: 220 45% 15%;
+    
+    --popover: 35 30% 96%;
+    --popover-foreground: 220 45% 15%;
+    
+    --primary: 220 45% 20%;
+    --primary-foreground: 35 30% 98%;
+    
+    --secondary: 220 20% 85%;
+    --secondary-foreground: 220 45% 15%;
+    
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 30% 40%;
+    
+    --accent: 12 45% 55%; /* Muted Vermilion */
+    --accent-foreground: 35 30% 98%;
+    
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 35 30% 98%;
+    
+    --border: 220 20% 85%;
+    --input: 220 20% 85%;
+    --ring: 220 45% 20%;
+    --radius: 1rem;
+  }
+}
+
+body {
+  @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] antialiased min-h-screen;
+  background-image: 
+    linear-gradient(rgba(200, 210, 230, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 210, 230, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom Utilities for the new aesthetic */
+.glass-cream {
+  @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.text-navy {
+  @apply text-[hsl(220,45%,15%)];
+}
+
+.bg-cream {
+  @apply bg-[hsl(35,30%,96%)];
+}
+
+.accent-vermilion {
+  @apply text-[hsl(12,45%,55%)];
+}
+
+/* Prevent autofill blue background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+    -webkit-text-fill-color: #1a2b4b !important;
+}
+
+/* Custom Scrollbar for minimalistic look */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(26, 43, 75, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 43, 75, 0.2);
+}
